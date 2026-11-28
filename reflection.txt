@@ -16,3 +16,4 @@ Week 3:
 Week 4:
 - The clone test and the inserted bug were the parts I wanted to keep doing, because I had to dig into the code and look into it carefully.
 - The README felt like a chore, because I could do the final README later when I finished the whole project.
+- CS Vs Cybersecurity: The parts I wanted to keep doing were figuring out what the data actually says, converting the timestamps to YYYY-MM-DD, comparing the two IPs, the clone test and the inserted bug. The parts that felt like chores were writing the README, the reflection lines, command typos and retyping paths. I did not do any labs, so I can't compare the project with them. I can't tell CS from cybersecurity from this project, because what I liked, checking what data really says and digging into code to find why it behaves wrongly, is part of both.
