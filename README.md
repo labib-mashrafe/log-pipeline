@@ -57,3 +57,23 @@ data/OpenSSH_2k.log
 
 ## Week 4: what works so far
 - report.py prints the report, README steps 0 to 3 work from a fresh clone, and the project has 3 tests.
+
+## Example output
+```
+LOG REPORT
+Threshold: 10 failed passwords per IP per hour
+Flagged IP-hours: 8
+IPs with failed passwords: 23
+Events stored: 633
+Failed passwords: 520
+
+FLAGGED IP-HOURS
+183.62.140.253 hour 10 failures 157 usernames_all_day 10
+183.62.140.253 hour 11 failures 129 usernames_all_day 10
+187.141.143.180 hour 09 failures 80 usernames_all_day 28
+103.99.0.122 hour 09 failures 30 usernames_all_day 19
+112.95.230.3 hour 07 failures 26 usernames_all_day 3
+5.188.10.180 hour 08 failures 18 usernames_all_day 7
+185.190.58.151 hour 09 failures 17 usernames_all_day 3
+103.99.0.122 hour 11 failures 16 usernames_all_day 19
+```
