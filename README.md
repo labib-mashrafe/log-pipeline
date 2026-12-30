@@ -18,6 +18,7 @@ Run all commands from the log-pipeline folder.
 1. Load the log into the database: python src/db.py. If you run it again it prints "inserted 0", because on the second run the database already has those 633 rows, so INSERT OR IGNORE skips every one of them as a duplicate.
 2. Print the report: python src/report.py
 3. Run the tests (install pytest once first with: pip install pytest): python -m pytest
+4. Compare with a rolling one-hour window: python src/compare.py
 
 ## How it works
 ```
@@ -50,13 +51,20 @@ data/OpenSSH_2k.log
 
 ## Week 3: what works so far
 - Burst threshold: 10 failed passwords from one IP in one hour (THRESHOLD in src/detect.py). The highest IP-hour below it has 7 failures and the lowest flagged one has 16, so small data changes won't flip the result.
-- Limit: an attack of 16 failures split 8 and 8 across an hour boundary is missed, though its total exceeds 10.
+- Limit: an attack of 16 failures split 8 and 8 across an hour boundary is missed, though its total exceeds 10. sliding.py addresses this case.
 - Checked by hand: 5.188.10.180 in hour 08 has 18 failed passwords with findstr, same as the query.
 - Run it with: python src/detect.py
 - Distinct usernames per IP: 187.141.143.180 tried 28 usernames about 2.86 times each, while 183.62.140.253 tried 10 usernames about 28.6 times each. Counting failures alone hides the difference between trying many usernames and repeatedly targeting a smaller set.
 
 ## Week 4: what works so far
 - report.py prints the report, README steps 0 to 3 work from a fresh clone, and the project has 3 tests.
+
+## Week 5: what works so far
+- sliding.py flags an IP with 10 or more failed passwords within any rolling 60 minutes, so a burst split across a clock hour is no longer missed.
+- Two new tests cover a split burst and two bursts too far apart to combine, bringing the project to 5 tests.
+- On this log it flagged 6 IPs, the same 6 as the clock-hour method, so it found nothing new here.
+- Run it with: python src/compare.py
+- report.py and detect.py still use clock hours.
 
 ## Example output
 ```
