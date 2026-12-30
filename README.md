@@ -29,7 +29,8 @@ data/OpenSSH_2k.log
   -> data/events.db (the database file)
   -> src/detect.py (runs the queries)
   -> src/report.py (prints the report)
-data/events.db -> src/compare.py (rolling-window check, uses src/sliding.py)
+data/events.db 
+  -> src/compare.py (rolling-window check, uses src/sliding.py)
 ```
 
 ## Known limits
