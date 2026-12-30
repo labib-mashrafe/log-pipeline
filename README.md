@@ -21,6 +21,7 @@ Run all commands from the log-pipeline folder.
 4. Compare with a rolling one-hour window: python src/compare.py
 
 ## How it works
+
 ```
 data/OpenSSH_2k.log
   -> src/parse.py (parses each line)
@@ -28,6 +29,7 @@ data/OpenSSH_2k.log
   -> data/events.db (the database file)
   -> src/detect.py (runs the queries)
   -> src/report.py (prints the report)
+data/events.db -> src/compare.py (rolling-window check, uses src/sliding.py)
 ```
 
 ## Known limits
